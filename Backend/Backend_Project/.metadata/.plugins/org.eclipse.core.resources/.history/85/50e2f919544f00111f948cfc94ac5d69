@@ -1,0 +1,5 @@
+package KLU.Taskhub_backend.model;
+
+public class RolesMapping {
+
+}

@@ -1,0 +1,32 @@
+package KLU.Taskhub_backend.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+
+@Entity
+@IdClass(RolesMappingId.class)
+public class RolesMapping {
+
+    @Id
+    private long role;
+
+    @Id
+    private long mid;
+
+    public long getRole() {
+        return role;
+    }
+
+    public void setRole(long role) {
+        this.role = role;
+    }
+
+    public long getMid() {
+        return mid;
+    }
+
+    public void setMid(long mid) {
+        this.mid = mid;
+    }
+}

@@ -1,0 +1,40 @@
+package KLU.Taskhub_backend.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import KLU.Taskhub_backend.dto.SigninRequest;
+import KLU.Taskhub_backend.model.Users;
+import KLU.Taskhub_backend.service.UserService;
+
+@RestController
+@RequestMapping("/user")
+public class usercontroller {
+
+    @Autowired
+    UserService US;
+
+    // SIGNUP
+    @PostMapping("/signup")
+    public Object signup(@RequestBody Users U) {
+        return US.signup(U);
+    }
+
+    // SIGNIN
+    @PostMapping("/signin")
+    public Object signin(@RequestBody SigninRequest req) {
+        return US.signin(req);
+    }
+
+    // USER INFO
+    @GetMapping("/uinfo")
+    public Object uinfo(@RequestHeader("Token") String token) {
+        return US.uinfo(token);
+    }
+
+    // USER PROFILE
+    @GetMapping("/profile")
+    public Object getProfile(@RequestHeader("Token") String token) {
+        return US.getProfile(token);
+    }
+}
